@@ -143,3 +143,23 @@ const svarciItemThumb=(c,i)=>{const it=c.items[i];return c.thumbs&&Array.isArray
 /* An item is either "Name" (image = 01.jpg, 02.jpg… by position) or ["Name","file.jpg"] (image = that file in the folder). */
 const svarciItemName=it=>Array.isArray(it)?it[0]:it;
 const svarciItemImg=(c,i)=>{const it=c.items[i];return Array.isArray(it)?`uploads/${c.folder}/${it[1]}`:`uploads/${c.folder}/${String(i+1).padStart(2,'0')}.jpg`;};
+
+/* ══ Open collections ══
+   Only these collections can be opened. Every other category shows as
+   "coming soon" on the homepage, Gallery, footer links and collection page.
+   Add a slug here when a collection is ready, e.g. ['miniatures','quilling']. */
+const SVARCI_LIVE=['miniatures'];
+const svarciIsLive=slug=>SVARCI_LIVE.includes(slug);
+/* Any hard-coded link to a closed collection becomes plain "coming soon" text. */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('a[href*="collection.html?cat="]').forEach(a=>{
+    if(svarciIsLive(new URL(a.href,location.href).searchParams.get('cat'))) return;
+    const s=document.createElement('span');
+    s.className=(a.className+' is-soon-link').trim();
+    s.setAttribute('aria-disabled','true');
+    s.innerHTML=a.innerHTML;
+    if(a.classList.contains('btn')) s.textContent='Coming soon';
+    else if(a.closest('.footer-links')) s.insertAdjacentHTML('beforeend',' <em class="soon-tag">soon</em>');
+    a.replaceWith(s);
+  });
+});

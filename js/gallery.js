@@ -1,6 +1,4 @@
-/* Categories whose collection page is open. Others show a "crafting in
-   progress" tile on the Gallery page and homepage. Add a slug when ready. */
-const SVARCI_LIVE=['miniatures'];
+/* Which collections are open is set by SVARCI_LIVE in js/catalog.js. */
 const svarciSoonVeil='<div class="soon-veil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-1.5 2.5-4 3.5-4 7a4 4 0 0 0 8 0c0-3.5-2.5-4.5-4-7z"/><path d="M5 21h14"/><path d="M8 17h8"/></svg><span class="soon-title">Crafting in progress</span><span class="soon-sub">Coming soon</span></div>';
 
 /* ══ Gallery: category cards from the catalog ══ */
